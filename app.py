@@ -18,17 +18,28 @@ st.caption("Ask about home composting. Answers come only from the documents, wit
 
 # ---- Sidebar: visitor's own key and documents ----
 with st.sidebar:
-    st.header("Settings")
-    typed_key = st.text_input("Your Gemini API key", type="password",
-                              help="Free at aistudio.google.com. Kept only in this browser session.")
+    st.header("🔑 Step 1: Your key")
+    typed_key = st.text_input("Gemini API key", type="password", placeholder="Paste your key here",
+                              help="Kept only in this browser session. Never saved or logged.")
+    st.markdown("No key? [Get a free one in Google AI Studio](https://aistudio.google.com/apikey) "
+                "(takes a minute).")
     # Local convenience: use GOOGLE_API_KEY from a .env file if one exists.
     # The deployed app has no .env, so visitors must paste their own key.
     api_key = typed_key or LOCAL_KEY
     if LOCAL_KEY and not typed_key:
         st.caption("Using the key from your local .env file.")
-    uploads = st.file_uploader("Upload your own documents (optional)",
+
+    st.divider()
+    st.header("📄 Step 2: Documents")
+    uploads = st.file_uploader("Upload your own files (optional)",
                                type=["pdf", "txt", "md"], accept_multiple_files=True)
-    st.markdown("No upload? The bot searches the sample composting guides.")
+    if not uploads:
+        st.markdown("Or just ask: by default the bot searches three composting guides:")
+        st.markdown("- Home Composting Basics\n- Compost Troubleshooting\n- Worm Composting")
+
+    st.divider()
+    st.caption("🔒 Your key and files stay in this session only. "
+               "Answers come only from the documents, with page sources.")
 
 if not api_key:
     st.info("Paste your Gemini API key in the sidebar to start.")
