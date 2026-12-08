@@ -8,26 +8,38 @@ try:
     load_dotenv(find_dotenv(usecwd=True))  # searches this folder and its parents
 except ImportError:
     pass
-LOCAL_KEY = os.getenv("GOOGLE_API_KEY", "")
-
 from rag_core import MIN_SCORE, ask, build_store, sample_files
 
 st.set_page_config(page_title="Compost Buddy", page_icon="🌱")
+
+
+def default_key():
+    """Key from Streamlit Secrets (deployed) or .env (local). Never stored in the repo."""
+    try:
+        if "GOOGLE_API_KEY" in st.secrets:
+            return st.secrets["GOOGLE_API_KEY"]
+    except Exception:
+        pass  # no secrets file locally
+    return os.getenv("GOOGLE_API_KEY", "")
+
+
+LOCAL_KEY = default_key()
 st.title("🌱 Compost Buddy")
 st.caption("Ask about home composting. Answers come only from the documents, with sources.")
 
 # ---- Sidebar: visitor's own key and documents ----
 with st.sidebar:
-    st.header("🔑 Step 1: Your key")
-    typed_key = st.text_input("Gemini API key", type="password", placeholder="Paste your key here",
-                              help="Kept only in this browser session. Never saved or logged.")
-    st.markdown("No key? [Get a free one in Google AI Studio](https://aistudio.google.com/apikey) "
-                "(takes a minute).")
-    # Local convenience: use GOOGLE_API_KEY from a .env file if one exists.
-    # The deployed app has no .env, so visitors must paste their own key.
+    st.header("🔑 Your key")
+    if LOCAL_KEY:
+        st.success("Ready: a built-in key is set up. You can start asking.")
+        typed_key = st.text_input("Use your own Gemini key instead (optional)", type="password",
+                                  placeholder="Paste your key here",
+                                  help="Kept only in this browser session. Never saved or logged.")
+    else:
+        typed_key = st.text_input("Gemini API key", type="password", placeholder="Paste your key here",
+                                  help="Kept only in this browser session. Never saved or logged.")
+        st.markdown("No key? [Get a free one in Google AI Studio](https://aistudio.google.com/apikey).")
     api_key = typed_key or LOCAL_KEY
-    if LOCAL_KEY and not typed_key:
-        st.caption("Using the key from your local .env file.")
 
     st.divider()
     st.header("📄 Step 2: Documents")
@@ -47,7 +59,7 @@ if not api_key:
 
 # ---- Build the index (only when the document set changes) ----
 files = [(f.name, f.getvalue()) for f in uploads] if uploads else sample_files()
-fingerprint = hashlib.sha256(b"".join(n.encode() + d for n, d in files)).hexdigest()
+fingerprint = hashlib.sha256(api_key.encode() + b"".join(n.encode() + d for n, d in files)).hexdigest()
 
 if st.session_state.get("fingerprint") != fingerprint:
     try:
