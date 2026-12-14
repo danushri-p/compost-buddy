@@ -1,4 +1,4 @@
-﻿# ðŸ“š Study Buddy: an exam revision planner
+# 📚 Study Buddy: an exam revision planner
 
 A chat assistant for students preparing for exams. It remembers what you tell it (your subjects, exam dates, hours you can study), uses two tools for the exact parts (counting days and splitting hours) and politely says when a question is outside its job.
 

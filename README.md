@@ -1,4 +1,4 @@
-﻿# ðŸŒ± Compost Buddy: a RAG bot for home composting
+# 🌱 Compost Buddy: a RAG bot for home composting
 
 Ask a question about home composting in plain language. The bot answers **only** from the documents, cites its sources as [1], [2] with file and page, and says *"I don't have that information in the documents."* when the answer is not there.
 
