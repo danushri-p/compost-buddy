@@ -1,8 +1,8 @@
-# 🌱 Compost Buddy: a RAG bot for home composting
+﻿# ðŸŒ± Compost Buddy: a RAG bot for home composting
 
 Ask a question about home composting in plain language. The bot answers **only** from the documents, cites its sources as [1], [2] with file and page, and says *"I don't have that information in the documents."* when the answer is not there.
 
-**Live app:** https://YOUR-APP.streamlit.app
+**Live app:** https://compost-buddy-gns9btuwnshdrdesefnuan.streamlit.app/
 
 ## How to use it
 1. Paste your own free Gemini API key in the sidebar (get one at [aistudio.google.com](https://aistudio.google.com)). The key stays in your browser session only. It is never saved or logged.
@@ -38,8 +38,8 @@ See [tests.md](tests.md).
 ## In my own words
 **1. When an answer was wrong, how did you find out whether it was a retrieval or a generation problem?**
 
-_Write 2 to 4 sentences yourself._
+I opened the Sources box first and checked whether the passage with the answer was actually there. With 300-character chunks, the heap temperature question came back wrong, and the Sources showed a chunk that started at "65 degrees Celsius" because the "55 to" had been cut off at the chunk boundary, so that was a retrieval problem. In the rotten-egg smell question the fix (turn the heap, add browns) was in the retrieved chunk but the answer left it out, so that one was on the generation side.
 
 **2. Why did you choose your chunk size and overlap, and what changed when you tried another setting?**
 
-_Write 2 to 4 sentences yourself._
+I kept 800 characters with 120 overlap because it scored 6/6, while 300 with 30 overlap scored 5/6. Bigger chunks hold a whole section of the guide, so a fact like "55 to 65 degrees" stays in one piece instead of being split across two chunks. Smaller chunks gave slightly sharper matches on some questions, but the risk of cutting a sentence in half was not worth it for these documents.

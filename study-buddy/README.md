@@ -1,8 +1,8 @@
-# 📚 Study Buddy: an exam revision planner
+﻿# ðŸ“š Study Buddy: an exam revision planner
 
 A chat assistant for students preparing for exams. It remembers what you tell it (your subjects, exam dates, hours you can study), uses two tools for the exact parts (counting days and splitting hours) and politely says when a question is outside its job.
 
-**Live app:** https://YOUR-APP.streamlit.app
+**Live app:** https://danushri-p-compost-buddy-study-buddyapp-oc55si.streamlit.app/
 
 ## How to use it
 1. Paste your own free Gemini API key in the sidebar ([get one here](https://aistudio.google.com/apikey)). It stays in your browser session only and is never saved or printed.
@@ -38,8 +38,8 @@ See [tests.md](tests.md): 6 scenarios, 6/6 after one fix.
 ## In my own words
 **1. When the assistant gave a wrong answer, how did you find out whether the tool or the model was at fault?**
 
-_Write 2 to 4 sentences yourself._
+I opened the Tools used box under the answer to see which tool ran, with what input, and what it returned. When I asked to split 21 hours with Maths getting double, the box showed split_hours was called with the right weights and returned the right numbers (10.5, 5.25, 5.25), so the tool was fine. The mistake was in the model's own day-by-day plan written after the tool, which added up to 12.5 hours of Maths, so I fixed the system prompt instead of the tool.
 
 **2. Why did you choose these two tools, and what would go wrong if the model did that work without them?**
 
-_Write 2 to 4 sentences yourself._
+Counting days to an exam and splitting hours are the two things a student planner needs most, and both are exact maths that a language model is bad at. Without days_until, the model does not reliably know today's date and can miscount across months, and it would happily accept an impossible date like 31 February. Without split_hours, the totals can quietly stop adding up, which is exactly what happened when the model did its own arithmetic in my test.
